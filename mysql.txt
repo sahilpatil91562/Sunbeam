@@ -1,0 +1,315 @@
+Enter password: *********
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 18
+Server version: 8.4.13 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> CRETAE DATABASE iot_db;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'CRETAE DATABASE iot_db' at line 1
+mysql> CREATE DATABASE iot_db;
+Query OK, 1 row affected (0.02 sec)
+
+mysql> USE iot_db;
+Database changed
+mysql> CREATE TABLE iot_tb(
+    -> id INT PRIMARY KEY AUTO_INCREMENT,
+    -> temperature DECIMAL(5,2) NOT NULL,
+    -> humidity DECIMAL(5,2) NOT NULL,
+    -> gas_value INT NOT NULL,
+    -> created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    -> );
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> SHOW TABLES;
++------------------+
+| Tables_in_iot_db |
++------------------+
+| iot_tb           |
++------------------+
+1 row in set (0.01 sec)
+
+mysql> DESC iot_tb;
++-------------+--------------+------+-----+-------------------+-------------------+
+| Field       | Type         | Null | Key | Default           | Extra             |
++-------------+--------------+------+-----+-------------------+-------------------+
+| id          | int          | NO   | PRI | NULL              | auto_increment    |
+| temperature | decimal(5,2) | NO   |     | NULL              |                   |
+| humidity    | decimal(5,2) | NO   |     | NULL              |                   |
+| gas_value   | int          | NO   |     | NULL              |                   |
+| created_at  | timestamp    | YES  |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED |
++-------------+--------------+------+-----+-------------------+-------------------+
+5 rows in set (0.01 sec)
+
+mysql> INSERT INTO iot_tb
+    -> (temperature,humidity,gas_value,created_at)
+    -> values
+    -> (28.50,65.00,120,CURRENT_TIMESTAMP),
+    -> (36.00,55.00,410,CURRENT_TIMESTAMP),
+    -> (31.50,62.00,250,CURRENT_TIMESTAMP),
+    -> (35.00,60.00,400,CURRENT_TIMESTAMP),
+    -> (38.00,50.00,120,CURRENT_TIMESTAMP),
+    -> (29.00,72.00,190,DEFAULT),
+    -> (41.50,58.00,520,DEFAULT),
+    -> (33.00,64.00,350,DEFAULT),
+    -> (37.50,53.00,430,DEFAULT),
+    -> (30.00,68.00,210,DEFAULT);
+Query OK, 10 rows affected (0.02 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM iot_tb;
++----+-------------+----------+-----------+---------------------+
+| id | temperature | humidity | gas_value | created_at          |
++----+-------------+----------+-----------+---------------------+
+|  1 |       28.50 |    65.00 |       120 | 2026-12-16 14:03:32 |
+|  2 |       36.00 |    55.00 |       410 | 2026-12-16 14:03:32 |
+|  3 |       31.50 |    62.00 |       250 | 2026-12-16 14:03:32 |
+|  4 |       35.00 |    60.00 |       400 | 2026-12-16 14:03:32 |
+|  5 |       38.00 |    50.00 |       120 | 2026-12-16 14:03:32 |
+|  6 |       29.00 |    72.00 |       190 | 2026-12-16 14:03:32 |
+|  7 |       41.50 |    58.00 |       520 | 2026-12-16 14:03:32 |
+|  8 |       33.00 |    64.00 |       350 | 2026-12-16 14:03:32 |
+|  9 |       37.50 |    53.00 |       430 | 2026-12-16 14:03:32 |
+| 10 |       30.00 |    68.00 |       210 | 2026-12-16 14:03:32 |
++----+-------------+----------+-----------+---------------------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT temperature,humidity
+    -> from iot_tb
+    -> ;
++-------------+----------+
+| temperature | humidity |
++-------------+----------+
+|       28.50 |    65.00 |
+|       36.00 |    55.00 |
+|       31.50 |    62.00 |
+|       35.00 |    60.00 |
+|       38.00 |    50.00 |
+|       29.00 |    72.00 |
+|       41.50 |    58.00 |
+|       33.00 |    64.00 |
+|       37.50 |    53.00 |
+|       30.00 |    68.00 |
++-------------+----------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT * FROM iot_tb
+    -> WHERE temperatute>35;
+ERROR 1054 (42S22): Unknown column 'temperatute' in 'where clause'
+mysql> SELECT *
+    -> FROM iot_tb
+    -> WHERE temperature>35;
++----+-------------+----------+-----------+---------------------+
+| id | temperature | humidity | gas_value | created_at          |
++----+-------------+----------+-----------+---------------------+
+|  2 |       36.00 |    55.00 |       410 | 2026-12-16 14:03:32 |
+|  5 |       38.00 |    50.00 |       120 | 2026-12-16 14:03:32 |
+|  7 |       41.50 |    58.00 |       520 | 2026-12-16 14:03:32 |
+|  9 |       37.50 |    53.00 |       430 | 2026-12-16 14:03:32 |
++----+-------------+----------+-----------+---------------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM iot_tb
+    -> WHERE humidity<60;
++----+-------------+----------+-----------+---------------------+
+| id | temperature | humidity | gas_value | created_at          |
++----+-------------+----------+-----------+---------------------+
+|  2 |       36.00 |    55.00 |       410 | 2026-12-16 14:03:32 |
+|  5 |       38.00 |    50.00 |       120 | 2026-12-16 14:03:32 |
+|  7 |       41.50 |    58.00 |       520 | 2026-12-16 14:03:32 |
+|  9 |       37.50 |    53.00 |       430 | 2026-12-16 14:03:32 |
++----+-------------+----------+-----------+---------------------+
+4 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT *
+    -> FROM iot_tb
+    -> WHERE gas_value>400;
++----+-------------+----------+-----------+---------------------+
+| id | temperature | humidity | gas_value | created_at          |
++----+-------------+----------+-----------+---------------------+
+|  2 |       36.00 |    55.00 |       410 | 2026-12-16 14:03:32 |
+|  7 |       41.50 |    58.00 |       520 | 2026-12-16 14:03:32 |
+|  9 |       37.50 |    53.00 |       430 | 2026-12-16 14:03:32 |
++----+-------------+----------+-----------+---------------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM iot_tb
+    -> WHERE id=4;
++----+-------------+----------+-----------+---------------------+
+| id | temperature | humidity | gas_value | created_at          |
++----+-------------+----------+-----------+---------------------+
+|  4 |       35.00 |    60.00 |       400 | 2026-12-16 14:03:32 |
++----+-------------+----------+-----------+---------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM iot_tb
+    -> where id=4(id=5,id=6,id=7);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '(id=5,id=6,id=7)' at line 3
+mysql> SELECT *
+    -> FROM iot_tb
+    -> WHERE id=4 IN(id=5,id=6,id=7);
+Empty set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM iot_tb
+    -> ORDER BY id DESC;
++----+-------------+----------+-----------+---------------------+
+| id | temperature | humidity | gas_value | created_at          |
++----+-------------+----------+-----------+---------------------+
+| 10 |       30.00 |    68.00 |       210 | 2026-12-16 14:03:32 |
+|  9 |       37.50 |    53.00 |       430 | 2026-12-16 14:03:32 |
+|  8 |       33.00 |    64.00 |       350 | 2026-12-16 14:03:32 |
+|  7 |       41.50 |    58.00 |       520 | 2026-12-16 14:03:32 |
+|  6 |       29.00 |    72.00 |       190 | 2026-12-16 14:03:32 |
+|  5 |       38.00 |    50.00 |       120 | 2026-12-16 14:03:32 |
+|  4 |       35.00 |    60.00 |       400 | 2026-12-16 14:03:32 |
+|  3 |       31.50 |    62.00 |       250 | 2026-12-16 14:03:32 |
+|  2 |       36.00 |    55.00 |       410 | 2026-12-16 14:03:32 |
+|  1 |       28.50 |    65.00 |       120 | 2026-12-16 14:03:32 |
++----+-------------+----------+-----------+---------------------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT * FROM iot_tb
+    -> ORDER BY id DESC
+    -> LIMIT=5;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '=5' at line 3
+mysql>  SELECT * FROM iot_tb
+    ->  ORDER BY id DESC
+    -> LIMIT 5;
++----+-------------+----------+-----------+---------------------+
+| id | temperature | humidity | gas_value | created_at          |
++----+-------------+----------+-----------+---------------------+
+| 10 |       30.00 |    68.00 |       210 | 2026-12-16 14:03:32 |
+|  9 |       37.50 |    53.00 |       430 | 2026-12-16 14:03:32 |
+|  8 |       33.00 |    64.00 |       350 | 2026-12-16 14:03:32 |
+|  7 |       41.50 |    58.00 |       520 | 2026-12-16 14:03:32 |
+|  6 |       29.00 |    72.00 |       190 | 2026-12-16 14:03:32 |
++----+-------------+----------+-----------+---------------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT * FROM iot_tb
+    -> ORDER BY temperature DESC
+    -> LIMIT 1
+    -> ;
++----+-------------+----------+-----------+---------------------+
+| id | temperature | humidity | gas_value | created_at          |
++----+-------------+----------+-----------+---------------------+
+|  7 |       41.50 |    58.00 |       520 | 2026-12-16 14:03:32 |
++----+-------------+----------+-----------+---------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT * FROM iot_tb
+    -> ;
++----+-------------+----------+-----------+---------------------+
+| id | temperature | humidity | gas_value | created_at          |
++----+-------------+----------+-----------+---------------------+
+|  1 |       28.50 |    65.00 |       120 | 2026-12-16 14:03:32 |
+|  2 |       36.00 |    55.00 |       410 | 2026-12-16 14:03:32 |
+|  3 |       31.50 |    62.00 |       250 | 2026-12-16 14:03:32 |
+|  4 |       35.00 |    60.00 |       400 | 2026-12-16 14:03:32 |
+|  5 |       38.00 |    50.00 |       120 | 2026-12-16 14:03:32 |
+|  6 |       29.00 |    72.00 |       190 | 2026-12-16 14:03:32 |
+|  7 |       41.50 |    58.00 |       520 | 2026-12-16 14:03:32 |
+|  8 |       33.00 |    64.00 |       350 | 2026-12-16 14:03:32 |
+|  9 |       37.50 |    53.00 |       430 | 2026-12-16 14:03:32 |
+| 10 |       30.00 |    68.00 |       210 | 2026-12-16 14:03:32 |
++----+-------------+----------+-----------+---------------------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT * FROM iot_tb
+    -> WHERE time>=NOW() - INTERVAL 30 MINUTE;
+ERROR 1054 (42S22): Unknown column 'time' in 'where clause'
+mysql> SELECT * FROM iot_tb
+    -> WHERE TIME>=NOW() - INTERVAL 30 MINUTE;
+ERROR 1054 (42S22): Unknown column 'TIME' in 'where clause'
+mysql> UPDATE iot_tb
+    -> SET temperature=32.50
+    -> WHERE id=3;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> UPDATE iot_tb
+    -> SET humidity=56
+    -> gas_value=450
+    -> WHERE id=5;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'gas_value=450
+WHERE id=5' at line 3
+mysql> SELECT * FROM iot_tb
+    -> UPDATE iot_tb
+    -> SET humidity=56,
+    -> gas_value=450;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'UPDATE iot_tb
+SET humidity=56,
+gas_value=450' at line 2
+mysql> SELECT *
+    -> FROM iot_tb
+    -> WHERE id=5;
++----+-------------+----------+-----------+---------------------+
+| id | temperature | humidity | gas_value | created_at          |
++----+-------------+----------+-----------+---------------------+
+|  5 |       38.00 |    50.00 |       120 | 2026-12-16 14:03:32 |
++----+-------------+----------+-----------+---------------------+
+1 row in set (0.00 sec)
+
+mysql> UPDATE iot_tb
+    -> SET humidity=56
+    -> gas_value=450;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'gas_value=450' at line 3
+mysql> UPDATE iot_tb
+    -> SET humidity=56.00,
+    ->     gas_value=450
+    -> WHERE id=5;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT * FROM iot_tb
+    -> SELECT * FROM iot_tb;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'SELECT * FROM iot_tb' at line 2
+mysql> SELECT * FROM iot_tb;
++----+-------------+----------+-----------+---------------------+
+| id | temperature | humidity | gas_value | created_at          |
++----+-------------+----------+-----------+---------------------+
+|  1 |       28.50 |    65.00 |       120 | 2026-12-16 14:03:32 |
+|  2 |       36.00 |    55.00 |       410 | 2026-12-16 14:03:32 |
+|  3 |       32.50 |    62.00 |       250 | 2026-12-16 14:03:32 |
+|  4 |       35.00 |    60.00 |       400 | 2026-12-16 14:03:32 |
+|  5 |       38.00 |    56.00 |       450 | 2026-12-16 14:03:32 |
+|  6 |       29.00 |    72.00 |       190 | 2026-12-16 14:03:32 |
+|  7 |       41.50 |    58.00 |       520 | 2026-12-16 14:03:32 |
+|  8 |       33.00 |    64.00 |       350 | 2026-12-16 14:03:32 |
+|  9 |       37.50 |    53.00 |       430 | 2026-12-16 14:03:32 |
+| 10 |       30.00 |    68.00 |       210 | 2026-12-16 14:03:32 |
++----+-------------+----------+-----------+---------------------+
+10 rows in set (0.00 sec)
+
+mysql> DELETE from iot_tb WHERE id=7
+    -> ;
+Query OK, 1 row affected (0.01 sec)
+
+mysql>  DELETE from iot_tb WHERE id IN(8,9);
+Query OK, 2 rows affected (0.01 sec)
+
+mysql> SELECT * FROM iot_tb
+    -> ORDER BY id ASC;
++----+-------------+----------+-----------+---------------------+
+| id | temperature | humidity | gas_value | created_at          |
++----+-------------+----------+-----------+---------------------+
+|  1 |       28.50 |    65.00 |       120 | 2026-12-16 14:03:32 |
+|  2 |       36.00 |    55.00 |       410 | 2026-12-16 14:03:32 |
+|  3 |       32.50 |    62.00 |       250 | 2026-12-16 14:03:32 |
+|  4 |       35.00 |    60.00 |       400 | 2026-12-16 14:03:32 |
+|  5 |       38.00 |    56.00 |       450 | 2026-12-16 14:03:32 |
+|  6 |       29.00 |    72.00 |       190 | 2026-12-16 14:03:32 |
+| 10 |       30.00 |    68.00 |       210 | 2026-12-16 14:03:32 |
++----+-------------+----------+-----------+---------------------+
+7 rows in set (0.00 sec)
