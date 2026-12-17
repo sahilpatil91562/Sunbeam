@@ -1,0 +1,6 @@
+length=input("Enter length of rectangle:")
+width=input("Enter width of rectangle:")
+Area=int(length)*int(width)
+perimeter=2*(int(length)+int(width))
+print(f"Area={Area},type={type(Area)}")
+print(f"Perimeter={perimeter},type={type(perimeter)}")
