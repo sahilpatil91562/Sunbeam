@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fitness Tracker</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #eaf2f8;
+            text-align: center;
+        }
+
+        h1 {
+            color: darkblue;
+        }
+
+        table {
+            margin: auto;
+            border-collapse: collapse;
+            background: white;
+            width: 95%;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+        }
+
+        th {
+            background-color: #2874a6;
+            color: white;
+        }
+
+        a {
+            margin: 10px;
+            color: blue;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>IoT Fitness Tracker</h1>
+
+<h3>{{ heading or "All Users Health Information" }}</h3>
+
+<a href="/add">Add User</a>
+<a href="/info">User Information</a>
+<a href="/update">Update City</a>
+<a href="/steps">Maximum Steps</a>
+<a href="/all">All Users</a>
+
+<br><br>
+
+<table>
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Age</th>
+    <th>City</th>
+    <th>Steps</th>
+    <th>Pulse (BPM)</th>
+    <th>SpO2 (%)</th>
+    <th>Temperature (°F)</th>
+</tr>
+
+{% for user in users %}
+<tr>
+    <td>{{ user.id }}</td>
+    <td>{{ user.name }}</td>
+    <td>{{ user.age }}</td>
+    <td>{{ user.city }}</td>
+    <td>{{ user.steps }}</td>
+    <td>{{ user.pulse }}</td>
+    <td>{{ user.spo2 }}</td>
+    <td>{{ user.temperature }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>

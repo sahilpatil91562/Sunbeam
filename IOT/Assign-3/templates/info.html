@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Information</title>
+</head>
+
+<body style="font-family:Arial; text-align:center;
+background-color:#eaf2f8;">
+
+<h1>Search User Information</h1>
+
+<form method="GET" action="/info">
+
+    Enter User ID:
+    <input type="number" name="id" required>
+
+    <button type="submit">Search</button>
+
+</form>
+
+{% if user %}
+    <h2>User Details</h2>
+
+    <p>ID: {{ user.id }}</p>
+    <p>Name: {{ user.name }}</p>
+    <p>Age: {{ user.age }}</p>
+    <p>City: {{ user.city }}</p>
+    <p>Steps: {{ user.steps }}</p>
+    <p>Pulse: {{ user.pulse }} BPM</p>
+    <p>SpO2: {{ user.spo2 }}%</p>
+    <p>Temperature: {{ user.temperature }} °F</p>
+
+{% elif request.args.get('id') %}
+    <h3>User not found!</h3>
+{% endif %}
+
+<br>
+<a href="/all">Back to Home</a>
+
+</body>
+</html>

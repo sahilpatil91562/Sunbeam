@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Fitness User</title>
+</head>
+
+<body style="font-family:Arial; text-align:center;
+background-color:#eaf2f8;">
+
+<h1>Add New Fitness User</h1>
+
+<form method="POST" action="/add">
+
+    Name:<br>
+    <input type="text" name="name" required><br><br>
+
+    Age:<br>
+    <input type="number" name="age" required><br><br>
+
+    City:<br>
+    <input type="text" name="city" required><br><br>
+
+    Steps:<br>
+    <input type="number" name="steps" required><br><br>
+
+    Pulse:<br>
+    <input type="number" step="0.1" name="pulse" required><br><br>
+
+    SpO2:<br>
+    <input type="number" step="0.1" name="spo2" required><br><br>
+
+    Temperature (°F):<br>
+    <input type="number" step="0.1" name="temperature" required><br><br>
+
+    <button type="submit">Add User</button>
+
+</form>
+
+<br>
+<a href="/all">Back to Home</a>
+
+</body>
+</html>
